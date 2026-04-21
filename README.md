@@ -111,7 +111,7 @@ keyboard-layout-corrector/
 ## 🛠️ Installation
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/keyboard-layout-corrector-ml
+git clone https://github.com/shirkhan-GreenCode/keyboard-layout-corrector-ml
 cd keyboard-layout-corrector-ml
 pip install -r requirements.txt
 ```
