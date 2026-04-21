@@ -1,4 +1,5 @@
 # 🔤 Hybrid Persian–English Keyboard Layout Corrector
+
 **Real-time bilingual typing correction using a hybrid Rule-Based + Machine Learning approach**
 
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
@@ -11,127 +12,182 @@
 ---
 
 ## 🚀 Overview
-Typing under the wrong keyboard layout is a common issue in bilingual environments (Persian ↔ English).  
-This project provides a **real-time correction system** that automatically detects layout mismatch and converts tokens to the intended language.
 
-The system combines:
-- ⚙️ **Deterministic rule-based mapping**
-- 🧠 **Machine Learning (Logistic Regression)**
-- ⚡ **Real-time execution engine**
+Typing with the wrong keyboard layout is a common problem in bilingual environments (Persian ↔ English).
 
-👉 Result: a **practical, low-latency desktop tool** for bilingual typing.
+This project provides a **real-time correction system** that automatically detects layout mismatch and converts text to the intended language.
 
 ---
 
-## 🎥 Demo (Highly Recommended)
-> 📌 Add a GIF or video here
+## 🎯 Features
 
-```text
-Input:  sghl lkhsf
-Output: salam monaseb
-🧩 Features
-⚡ Real-time correction (live typing)
-🔁 Bidirectional mapping (FA → EN / EN → FA)
-🧠 Hybrid ML + rule-based decision engine
-🧪 GUI for testing and debugging
-🖥️ Tray/background execution mode
-📦 Windows executable support
-🧠 Examples
-Input	Output
-sghl	salam
-lkhsf	monaseb
-o,f	khub
-nv	dar
-to	unchanged
-🏗️ Architecture
-🔹 Pipeline
+- ⚡ Real-time correction (live typing)
+- 🔁 Bidirectional mapping (FA → EN / EN → FA)
+- 🧠 Hybrid ML + rule-based decision engine
+- 🧪 GUI for testing and debugging
+- 🖥️ Tray/background execution mode
+- 📦 Windows executable support
 
-🔹 Hybrid Decision Engine
+---
 
-##⚙️ How It Works
-###1️⃣ Layout Conversion
-Keyboard mapping (Persian ↔ English)
-Punctuation-aware conversion
-Shift-aware character handling
-###2️⃣ Decision Layer
-Rule-based logic
-Dictionary validation
-Short-token protection
-Machine Learning
-Logistic Regression classifier
-Feature-based decision
-###3️⃣ Execution Layer
-Keystroke capture
-Token buffering
-Safe real-time replacement
-📊 Dataset & Training
-Synthetic + curated bilingual dataset
-Term-disjoint splits (prevent leakage)
-Hard-negative samples
+## 🧠 Examples
 
-##Model:
+| Input  | Output   |
+|--------|----------|
+| sghl   | salam    |
+| lkhsf  | monaseb  |
+| o,f    | khub     |
+| nv     | dar      |
+| to     | unchanged|
 
-Logistic Regression (fast, interpretable, real-time friendly)
-##📁 Project Structure
+---
+
+## 🏗️ Architecture
+
+### Pipeline
+![Pipeline](figures/pipeline_overview.png)
+
+### Hybrid Decision Engine
+![Architecture](figures/hybrid_architecture.png)
+
+---
+
+## ⚙️ How It Works
+
+### 1. Layout Conversion
+- Keyboard mapping (Persian ↔ English)
+- Punctuation-aware conversion
+- Shift-aware character handling
+
+### 2. Decision Layer
+
+Rule-Based:
+- Dictionary validation
+- Short-token protection
+- Pattern rules
+
+Machine Learning:
+- Logistic Regression classifier
+- Feature-based decision
+
+### 3. Execution Layer
+- Keystroke capture
+- Token buffering
+- Safe real-time replacement
+
+---
+
+## 📊 Dataset & Training
+
+- Synthetic + curated bilingual dataset
+- Term-disjoint splits (prevent leakage)
+- Hard-negative samples
+
+Model:
+- Logistic Regression (fast and real-time friendly)
+
+---
+
+## 📁 Project Structure
+
+```
 keyboard-layout-corrector/
 │
-├── app/                 # GUI + live correction
-├── core/                # hybrid engine
-├── models/              # trained ML model
-├── data/                # dataset samples
-├── figures/             # diagrams (pipeline, architecture)
-├── paper/               # IEEE LaTeX + PDF
+├── app/          # GUI + live correction
+├── core/         # hybrid engine
+├── layouts/      # keyboard mappings
+├── lexicons/     # word lists
+├── ml/           # model & training
+├── figures/      # diagrams
+├── paper/        # IEEE paper
 │
-├── requirements.txt
 ├── README.md
-└── LICENSE
-##🛠️ Installation
-git clone https://github.com/shirkhan_GreenCode/keyboard-layout-corrector-ml
-cd keyboard-layout-corrector
+├── LICENSE
+├── requirements.txt
+```
+
+---
+
+## 🛠️ Installation
+
+```bash
+git clone https://github.com/YOUR_USERNAME/keyboard-layout-corrector-ml
+cd keyboard-layout-corrector-ml
 pip install -r requirements.txt
-##▶️ Usage
-GUI Mode
+```
+
+---
+
+## ▶️ Usage
+
+### GUI Mode
+```bash
 python -m app.gui
-Live Correction Mode
+```
+
+### Live Correction Mode
+```bash
 python -m app.live_correction_safe
-Tray Mode
+```
+
+### Tray Mode
+```bash
 python live_tray.py
-## Build Executable
+```
+
+---
+
+## 📦 Build Executable
+
+```bash
 pyinstaller --onefile --windowed app/gui.py
-##⚠️ Limitations
-No semantic/context-aware correction
-Ambiguity in very short tokens
-Best performance in plain-text environments (e.g., Notepad)
-##🔮 Future Work
-🌍 Towards Universal Keyboard Interfaces
+```
 
-A long-term goal is to build layout-free typing systems:
+---
 
-Automatic language detection
-No manual keyboard switching
-Context-aware sequence models
+## ⚠️ Limitations
 
-👉 This project is an initial step toward intelligent multilingual input systems
+- No context-aware correction
+- Ambiguity in short tokens
+- Best performance in plain text environments
 
-##📄 Paper
+---
 
-📘 IEEE-style paper available in:
+## 🔮 Future Work
 
+- Context-aware models (Transformers)
+- Automatic language detection
+- Browser integration
+- Layout-free typing systems
+
+---
+
+## 📄 Paper
+
+Available in:
+```
 paper/
-##👤 Author
+```
 
-Mohammad Reza Shirkhan
+---
+
+## 👤 Author
+
+Mohammad Reza Shirkhan  
 M.Sc. Electrical Engineering (Telecommunications Systems)
 
-##📜 License
+---
 
-This project is licensed under the Apache License 2.0.
+## 📜 License
+
+Apache License 2.0  
 © 2026 Mohammad Reza Shirkhan
 
-##⭐ Support
+---
+
+## ⭐ Support
 
 If you find this project useful:
-
-👉 Star ⭐ the repository
-👉 Share it
-👉 Contribute!
+- Star ⭐ the repository
+- Share it
+- Contribute
