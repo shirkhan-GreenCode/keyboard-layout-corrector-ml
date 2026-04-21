@@ -1,0 +1,240 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{cite}
+\usepackage{subcaption}
+\usepackage{stfloats}
+\usepackage{placeins}
+\usepackage{balance}
+
+\title{A Hybrid Rule-Based and Machine Learning Framework for Real-Time Persian--English Keyboard Layout Error Correction}
+
+\author{
+	\IEEEauthorblockN{Mohammad Reza Shirkhan}
+	\IEEEauthorblockA{
+		M.Sc. Electrical Engineering (Telecommunications Systems)\\
+		Email: r.shirkhan@gmail.com
+	}
+}
+
+\begin{document}
+	
+	\maketitle
+	
+	\begin{abstract}
+		Typing errors caused by incorrect keyboard layout selection are a persistent issue in multilingual environments. This paper presents a hybrid framework for real-time keyboard layout error correction between Persian and English. The proposed approach integrates deterministic rule-based mapping with a lightweight machine learning classifier to resolve ambiguity in token-level transformations. Unlike purely rule-based systems, the hybrid model effectively balances precision and generalization, particularly in short and ambiguous token scenarios. The system is deployed as a real-time desktop correction engine, demonstrating practical usability. Experimental observations indicate that the proposed method achieves high correction accuracy while maintaining robustness under realistic typing conditions.
+	\end{abstract}
+	
+	\section{Introduction}
+	In multilingual computing environments, incorrect keyboard layout selection is a frequent source of typing errors. Users switching between languages such as Persian and English often produce unintended sequences that do not reflect their intended input.
+	
+	While keyboard layout mapping is deterministic at the character level, determining whether a given token should be converted is inherently ambiguous. Short tokens and overlapping mappings introduce uncertainty, making the problem unsuitable for purely rule-based approaches.
+	
+	This paper addresses the problem as a hybrid decision-making task, combining deterministic mapping with probabilistic classification.
+	
+	The main contributions of this work are:
+	\begin{itemize}
+		\item A hybrid framework integrating rule-based and machine learning approaches for layout correction.
+		\item A real-time correction system operating at the keystroke level.
+		\item A dataset engineering strategy designed to mitigate overfitting and data leakage.
+		\item A practical deployment as a live desktop correction tool.
+	\end{itemize}
+	
+	\FloatBarrier
+	
+	\section{Problem Formulation}
+	Let $t$ denote an observed token. The task is to determine whether $t$ should be preserved or transformed:
+	\begin{equation}
+		f(t)=
+		\begin{cases}
+			\text{KEEP} & \text{if } t \text{ is valid} \\
+			\text{CONVERT} & \text{if } t \text{ results from layout mismatch}
+		\end{cases}
+	\end{equation}
+	
+	The ambiguity arises from:
+	\begin{itemize}
+		\item overlapping valid representations,
+		\item short token uncertainty,
+		\item absence of contextual information.
+	\end{itemize}
+	
+	Examples include:
+	\begin{itemize}
+		\item sghl $\rightarrow$ salam
+		\item o,f $\rightarrow$ khub
+		\item nv $\rightarrow$ dar
+		\item to remains unchanged
+	\end{itemize}
+	
+	\section{System Architecture}
+	The system consists of three layers:
+	\begin{itemize}
+		\item layout conversion layer,
+		\item decision layer,
+		\item execution layer.
+	\end{itemize}
+	
+	The layout conversion layer is responsible for generating possible candidates under Persian-to-English and English-to-Persian transformations. The decision layer determines whether a candidate should be accepted, rejected, or forwarded to the machine learning component. The execution layer applies the correction in practical environments such as GUI-based analysis mode, live correction mode, and tray-based deployment.
+	
+	\begin{figure*}[!t]
+		\centering
+		\begin{subfigure}[t]{0.48\textwidth}
+			\centering
+			\includegraphics[width=\linewidth]{figures/pipeline_overview.png}
+			\caption{Overall Pipeline}
+			\label{fig:pipeline}
+		\end{subfigure}
+		\hfill
+		\begin{subfigure}[t]{0.48\textwidth}
+			\centering
+			\includegraphics[width=\linewidth]{figures/hybrid_architecture.png}
+			\caption{Hybrid Decision Architecture}
+			\label{fig:arch}
+		\end{subfigure}
+		\vspace{-4pt}
+		\caption{Proposed system overview: (a) end-to-end pipeline and (b) hybrid decision architecture.}
+		\label{fig:combined}
+		\vspace{-8pt}
+	\end{figure*}
+	
+	\section{Hybrid Decision Framework}
+	The decision process follows a two-stage strategy:
+	\begin{itemize}
+		\item high-confidence rule-based correction,
+		\item machine learning-based decision for ambiguous cases.
+	\end{itemize}
+	
+	This design ensures high precision while maintaining adaptability. Deterministic rules are used where reliable transformation patterns are known, while machine learning is used in regions where symbolic rules are insufficient.
+	
+	\section{Feature Engineering}
+	The classifier uses token-level features including:
+	\begin{itemize}
+		\item token length,
+		\item character distribution,
+		\item token shape patterns,
+		\item prefix and suffix features,
+		\item character bigrams,
+		\item converted token validity.
+	\end{itemize}
+	
+	These features capture both structural and layout-induced patterns. Rather than relying purely on lexical memorization, the model uses shape- and pattern-based signals to learn whether a token is more likely to be valid in its current form or to represent a layout mismatch.
+	
+	\section{Model}
+	A logistic regression classifier is employed due to its efficiency, interpretability, and suitability for low-latency inference. Since the target application includes real-time correction, inference speed is an important requirement. Logistic regression provides a strong trade-off between simplicity, transparency, and practical performance.
+	
+	\section{Dataset Engineering}
+	Initial experiments revealed overfitting due to dataset leakage. To address this:
+	\begin{itemize}
+		\item term-disjoint splits were enforced,
+		\item synthetic data generation was applied,
+		\item hard negative samples were introduced.
+	\end{itemize}
+	
+	This improved generalization and reduced artificial performance inflation. A key insight during development was that token overlap between train and test sets can lead to misleadingly high performance, especially in problems with deterministic mapping cues. Therefore, the dataset was redesigned to emphasize genuine generalization.
+	
+	\section{Experimental Analysis}
+	The results indicate strong robustness even under reduced feature conditions.
+	
+	\begin{table}[!t]
+		\renewcommand{\arraystretch}{1.1}
+		\centering
+		\caption{Ablation Results}
+		\label{tab:ablation}
+		\begin{tabular}{lcc}
+			\toprule
+			Model Variant & Validation Accuracy & Test Accuracy \\
+			\midrule
+			Full Features & 1.000 & 0.989 \\
+			Reduced Features & 1.000 & 0.979 \\
+			\bottomrule
+		\end{tabular}
+		\vspace{-6pt}
+	\end{table}
+	
+	Although the validation performance remains extremely high, the reduction in test accuracy under ablation indicates that a subset of features plays an important role in preserving generalization under real usage conditions.
+	
+	\section{Real-Time System}
+	The system captures keystrokes, buffers tokens, and applies correction dynamically. Special care is taken to handle recursion, timing, and buffer consistency.
+	
+	The real-time implementation required engineering beyond offline token classification. In particular, it was necessary to:
+	\begin{itemize}
+		\item prevent recursive re-triggering during replacement,
+		\item manage input buffering safely,
+		\item distinguish between visible characters and raw keystrokes,
+		\item support shift-aware mappings and punctuation-sensitive correction.
+	\end{itemize}
+	
+	This layer transformed the project from a research prototype into a practical desktop tool.
+	
+	\section{Algorithm}
+	The algorithm is intentionally simple at the top level: deterministic rules are preferred when strong confidence is available, while ambiguous cases are deferred to the statistical model.
+	
+	\begin{algorithm}[!t]
+		\caption{Hybrid Correction}
+		\label{alg:hybrid}
+		\begin{algorithmic}[1]
+			\If{rule confidence is high}
+			\State apply conversion
+			\Else
+			\State use ML prediction
+			\EndIf
+		\end{algorithmic}
+		\vspace{-3pt}
+	\end{algorithm}
+	
+	\section{Discussion}
+	The proposed hybrid approach effectively balances deterministic precision with statistical generalization. The system demonstrates that combining symbolic and data-driven methods is particularly effective for ambiguity-prone tasks.
+	
+	A key lesson from this work is that layout correction is not merely a character-mapping problem. It is a decision problem under uncertainty. This uncertainty becomes especially visible in short tokens, punctuation-heavy patterns, and real-time environments where context is limited.
+	
+	\section{Limitations}
+	\begin{itemize}
+		\item lack of semantic context,
+		\item ambiguity in short tokens,
+		\item limited browser compatibility.
+	\end{itemize}
+	
+	The current system is strongest in plain-text environments and token-level correction scenarios. Some ambiguous cases remain unresolved because layout recovery alone cannot fully replace semantic interpretation.
+	
+	\section{Future Work}
+	
+	\subsection{Towards Universal Keyboard Interfaces}
+	A promising research direction is the development of layout-free typing systems, where users are no longer required to manually switch keyboard layouts.
+	
+	In such systems, the keyboard acts as a language-independent interface, while an intelligent model continuously infers the intended language from the input stream.
+	
+	Achieving this requires:
+	\begin{itemize}
+		\item context-aware sequence modeling,
+		\item real-time language detection,
+		\item adaptive user behavior modeling.
+	\end{itemize}
+	
+	The proposed hybrid framework represents an initial step toward such intelligent input systems. More broadly, this direction connects keyboard layout correction with multilingual human-computer interaction, adaptive input systems, and sequence-aware language technologies.
+	
+	\section{Conclusion}
+	This paper presented a hybrid framework for real-time keyboard layout correction. By combining rule-based logic with machine learning, the system achieves high accuracy and practical usability. The work highlights the importance of hybrid approaches in handling ambiguity in multilingual input systems.
+	
+	\section*{Acknowledgment}
+	The author would like to acknowledge that this work was developed as an independent research and engineering project, with emphasis on iterative debugging, dataset design, and real-time deployment.
+	
+	\balance
+	
+	\bibliographystyle{IEEEtran}
+	\begin{thebibliography}{00}
+		
+		\bibitem{jurafsky}
+		D. Jurafsky and J. H. Martin, \textit{Speech and Language Processing}, 2020.
+		
+		\bibitem{bishop}
+		C. Bishop, \textit{Pattern Recognition and Machine Learning}, 2006.
+		
+	\end{thebibliography}
+	
+\end{document}

@@ -1,0 +1,10 @@
+scikit-learn
+pandas
+numpy
+pyperclip
+keyboard
+pystray
+pillow
+pyinstaller
+wordfreq
+python-docx
