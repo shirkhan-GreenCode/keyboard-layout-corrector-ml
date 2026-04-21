@@ -48,19 +48,19 @@ to	unchanged
 
 🔹 Hybrid Decision Engine
 
-⚙️ How It Works
-1️⃣ Layout Conversion
+**⚙️ How It Works
+***1️⃣ Layout Conversion
 Keyboard mapping (Persian ↔ English)
 Punctuation-aware conversion
 Shift-aware character handling
-2️⃣ Decision Layer
+***2️⃣ Decision Layer
 Rule-based logic
 Dictionary validation
 Short-token protection
 Machine Learning
 Logistic Regression classifier
 Feature-based decision
-3️⃣ Execution Layer
+***3️⃣ Execution Layer
 Keystroke capture
 Token buffering
 Safe real-time replacement
@@ -69,7 +69,7 @@ Synthetic + curated bilingual dataset
 Term-disjoint splits (prevent leakage)
 Hard-negative samples
 
-Model:
+**Model:
 
 Logistic Regression (fast, interpretable, real-time friendly)
 📁 Project Structure
@@ -96,13 +96,13 @@ Live Correction Mode
 python -m app.live_correction_safe
 Tray Mode
 python live_tray.py
-📦 Build Executable
+**📦 Build Executable
 pyinstaller --onefile --windowed app/gui.py
-⚠️ Limitations
+**⚠️ Limitations
 No semantic/context-aware correction
 Ambiguity in very short tokens
 Best performance in plain-text environments (e.g., Notepad)
-🔮 Future Work
+**🔮 Future Work
 🌍 Towards Universal Keyboard Interfaces
 
 A long-term goal is to build layout-free typing systems:
@@ -113,17 +113,17 @@ Context-aware sequence models
 
 👉 This project is an initial step toward intelligent multilingual input systems
 
-📄 Paper
+**📄 Paper
 
 📘 IEEE-style paper available in:
 
 paper/
-👤 Author
+**👤 Author
 
 Mohammad Reza Shirkhan
 M.Sc. Electrical Engineering (Telecommunications Systems)
 
-📜 License
+**📜 License
 
 This project is licensed under the Apache License 2.0.
 © 2026 Mohammad Reza Shirkhan
